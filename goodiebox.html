@@ -17,6 +17,15 @@
             color: #E2E8F0;
             line-height: 1.6;
         }
+        .update-news-card {
+            background: linear-gradient(135deg, #1E293B, #0F172A);
+            border: 2px solid #38BDF8;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: left;
+            box-shadow: 0 4px 20px rgba(56, 189, 248, 0.15);
+        }
         .chips-showcase {
             display: flex;
             flex-wrap: wrap;
@@ -40,6 +49,10 @@
         .chip-bread { background-color: #E0F2FE; color: #075985; }
         .chip-frostings { background-color: #D1FAE5; color: #065F46; }
         .chip-main { background-color: #FFE4E6; color: #9F1239; }
+        .chip-sides { background-color: #CCFBF1; color: #115E59; }
+        .chip-pies { background-color: #FEE2E2; color: #991B1B; }
+        .chip-cakes { background-color: #FAE8FF; color: #86198F; }
+        .chip-hotcocoa { background-color: #FFEDD5; color: #7C2D12; }
     </style>
 </head>
 
@@ -56,10 +69,12 @@
 
     <nav class="header-right">
         <a href="index.html">Home</a>
+        <a href="#whats-new">What's New (v1.1)</a>
         <a href="#about">The Story</a>
         <a href="#features">Features</a>
-        <a href="#screenshots">App Screenshots</a>
+        <a href="#screenshots">Screenshots</a>
         <a href="#memories">Mom's Memories</a>
+        <a href="tip.html">Tip Jar ☕</a>
         <a href="#support">Support</a>
     </nav>
 </header>
@@ -72,6 +87,24 @@
 </section>
 
 <main class="main-container text-center">
+
+    <!-- WHAT'S NEW IN VERSION 1.1 BANNER -->
+    <section id="whats-new" class="section section-dark text-center">
+        <div class="update-news-card">
+            <div style="background-color: #38BDF8; color: #0F172A; padding: 4px 12px; border-radius: 12px; font-weight: bold; font-size: 0.85rem; display: inline-block; margin-bottom: 12px;">🎉 MAJOR v1.1 UPDATE LIVE</div>
+            <h3 style="color: #F8FAFC; margin-top: 0; font-size: 1.5rem;">What's New in The Goodie Box v1.1 (Dataset v51)</h3>
+            <p style="color: #94A3B8; line-height: 1.6;">We just shipped a massive layout and feature update to make your baking and cooking experience seamless!</p>
+            <ul style="color: #E2E8F0; line-height: 1.8; margin-top: 15px; padding-left: 20px;">
+                <li><strong>📜 3-Page ViewPager2 Navigation</strong>: Effortlessly swipe between <strong>The Recipe Box</strong>, <strong>Kitchen Tools &amp; Conversions</strong>, and <strong>Master Cooking Guides</strong>.</li>
+                <li><strong>📐 1-Tap Batch Scaler (½x | 1x | 2x)</strong>: Instantly halve or double recipe ingredients on any card with clean kitchen fraction math!</li>
+                <li><strong>💡 Keep Screen On While Cooking</strong>: Tap <strong>"💡 Screen On"</strong> on any recipe card so your screen stays brightly lit on your counter while your hands are covered in flour!</li>
+                <li><strong>📤 Text-Only Recipe Sharing</strong>: Tap <strong>Share</strong> on any recipe to copy a clean text version to send via SMS, Messenger, or Email in 1 tap!</li>
+                <li><strong>📏 Compact 58dp Header &amp; Streamlined Drawer</strong>: Sleek top header bar and a 7-button side navigation drawer for maximum card screen space.</li>
+                <li><strong>☕ Developer Tip Jar</strong>: Voluntary $1.00, $3.00, and $5.00 coffee tips to help support cloud server costs and continuous free recipe updates.</li>
+                <li><strong>🖼️ 100% Fallback Graphics Coverage</strong>: Beautiful custom fallback photo graphics across all 12 categories.</li>
+            </ul>
+        </div>
+    </section>
 
     <!-- THE STORY BEHIND THE GOODIE BOX -->
     <section id="about" class="section section-dark text-center">
@@ -94,9 +127,21 @@
             </div>
 
             <div class="feature-card">
-                <div class="feature-icon">🎨</div>
-                <h3>Color-Coded Category Navigation</h3>
-                <p>1-tap filtering through color-coded category chips: Favorites, Nuts &amp; Snacks, Cookies, Candies, Fudge, Bars, Bread, Frostings, and Main Dishes.</p>
+                <div class="feature-icon">📐</div>
+                <h3>1-Tap Batch Scaler</h3>
+                <p>Tap <strong>½x</strong>, <strong>1x</strong>, or <strong>2x</strong> on any recipe card to automatically recalculate ingredient quantities with clean kitchen fraction math.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Keep Screen On While Cooking</h3>
+                <p>Lock your phone screen awake while baking so it never dims or turns off while your hands are covered in flour or butter.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📤</div>
+                <h3>Text-Only Recipe Sharing</h3>
+                <p>1-tap text export formatted for fast sharing with family members via SMS, Messenger, or Email.</p>
             </div>
 
             <div class="feature-card">
@@ -124,7 +169,7 @@
             </div>
         </div>
 
-        <h3 style="color: #00E08A; margin-top: 30px;">Color-Coded Categories Showcase</h3>
+        <h3 style="color: #00E08A; margin-top: 30px;">12 Color-Coded Categories Showcase</h3>
         <div class="chips-showcase">
             <span class="chip-badge chip-fav">⭐ Favorites</span>
             <span class="chip-badge chip-nuts">🟨 Nuts &amp; Snacks</span>
@@ -133,8 +178,11 @@
             <span class="chip-badge chip-fudge">🟫 Fudge</span>
             <span class="chip-badge chip-bars">🟩 Bars</span>
             <span class="chip-badge chip-bread">🟦 Bread</span>
+            <span class="chip-badge chip-pies">🟥 Pies</span>
+            <span class="chip-badge chip-cakes">🟪 Cakes</span>
             <span class="chip-badge chip-frostings">🟩 Frostings</span>
             <span class="chip-badge chip-main">🟥 Main Dishes</span>
+            <span class="chip-badge chip-sides">🟩 Side Dishes</span>
         </div>
     </section>
 
@@ -145,33 +193,33 @@
 
         <div class="app-screenshots-grid">
             <div class="ss-card">
-                <img src="goodiebox_ss_1.png?v=5" alt="The Goodie Box Home Screen" class="ss-img">
+                <img src="goodiebox_ss_1.png?v=6" alt="The Goodie Box Home Screen" class="ss-img">
                 <h4>Home Page &amp; 3x5 Index Cards</h4>
                 <p>Color-coded Manila category tabs and vintage handwritten 3x5 recipe cards.</p>
             </div>
 
             <div class="ss-card">
-                <img src="goodiebox_ss_2.png?v=5" alt="Aged Parchment Memories &amp; Notes" class="ss-img">
+                <img src="goodiebox_ss_2.png?v=6" alt="Aged Parchment Memories &amp; Notes" class="ss-img">
                 <h4>Aged Parchment Memories &amp; Notes</h4>
                 <p>Kitchen measurements, conversions, and calculator at a glance.</p>
             </div>
 
             <div class="ss-card">
-                <img src="goodiebox_ss_3.png?v=5" alt="Recipe Details &amp; Directions" class="ss-img">
+                <img src="goodiebox_ss_3.png?v=6" alt="Recipe Details &amp; Directions" class="ss-img">
                 <h4>Recipe Details &amp; Directions</h4>
                 <p>Full ingredient checklists, step-by-step directions, prep/cook times, and photos.</p>
             </div>
 
             <div class="ss-card">
-                <img src="goodiebox_ss_4.png?v=5" alt="Kitchen Tools &amp; Guides Hub" class="ss-img">
+                <img src="goodiebox_ss_4.png?v=6" alt="Kitchen Tools &amp; Guides Hub" class="ss-img">
                 <h4>Add &amp; Save Family Recipes</h4>
                 <p>Type, save, and organize your own heirloom family special recipes.</p>
             </div>
 
             <div class="ss-card">
-                <img src="goodiebox_ss_5.png?v=5" alt="Turkey &amp; Ham Master Guides" class="ss-img">
+                <img src="goodiebox_ss_5.png?v=6" alt="Turkey &amp; Ham Master Guides" class="ss-img">
                 <h4>Turkey &amp; Ham Master Guides</h4>
-                <p>2-Screen swipe navigation to Creator Letter, Turkey Guide, Ham Guide &amp; Conversions.</p>
+                <p>3-Page swipe navigation: Recipe Box, Kitchen Tools &amp; Master Cooking Guides.</p>
             </div>
         </div>
     </section>
@@ -190,6 +238,11 @@
             <p><strong>From "Mom's Chocolate Chip Cookies":</strong></p>
             <p>"One of the most popular cookie jars was the elf jar... What I remember was that it was NEVER without cookies. Usually chocolate chip ones. Whenever it got low Mom would make a new batch... My house had some of the most wonderful smells coming out of it. I owe it all to Mom's amazing baking and cooking skills."</p>
         </div>
+
+        <div class="memory-callout">
+            <p><strong>From "Banana Nut Bread":</strong></p>
+            <p>"There is nothing even now to a warmed-up slice with butter on top, so soft that you almost need a fork to eat it with. The smell of that baking in the house to this day makes me want to run to the kitchen to wait for it to come out of the oven!"</p>
+        </div>
     </section>
 
     <!-- SUPPORT & CONTACT -->
@@ -198,7 +251,7 @@
         <p>The Goodie Box is published by RizeAbove DataWorks to preserve family traditions forever.</p>
         <p><strong>Developer Email</strong>: <a href="mailto:greg@rizeabovedataworks.com">greg@rizeabovedataworks.com</a></p>
         <p><strong>Support Email</strong>: <a href="mailto:support@rizeabovedataworks.com">support@rizeabovedataworks.com</a></p>
-        <p><a href="privacy-goodiebox.html">Privacy Policy</a></p>
+        <p><a href="privacy-goodiebox.html">Privacy Policy</a> • <a href="terms-goodiebox.html">Terms of Service</a> • <a href="tip.html">Developer Tip Jar ☕</a></p>
     </section>
 
 </main>
