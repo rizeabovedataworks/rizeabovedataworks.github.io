@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support &amp; Feedback — RizeAbove DataWorks</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .form-container {
+            background-color: #11263F;
+            border: 1px solid rgba(0, 200, 255, 0.25);
+            border-radius: 16px;
+            padding: 35px 30px;
+            max-width: 680px;
+            margin: 30px auto;
+            text-align: left;
+            box-shadow: 0 0 30px rgba(0, 200, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #00E08A;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            background-color: #0A1A2F;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #00E08A;
+        }
+
+        .form-control-readonly {
+            background-color: #0d1e34;
+            color: #A0AEC0;
+            cursor: not-allowed;
+        }
+
+        textarea.form-control {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .support-notice {
+            background-color: #0A1A2F;
+            border-left: 4px solid #00C8FF;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            color: #D9D9D9;
+        }
+
+        @media screen and (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .form-container {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header-bar">
+    <div class="header-left">
+        <a href="index.html"><img src="logo.png" alt="RizeAbove DataWorks Logo" class="logo"></a>
+    </div>
+
+    <div class="header-center">
+        <h1 class="site-title">Support &amp; Feedback</h1>
+    </div>
+
+    <nav class="header-right">
+        <a href="index.html">Home</a>
+        <a href="companion.html">Companion</a>
+        <a href="10k_dice.html">10k Dice</a>
+        <a href="goodiebox.html">The Goodie Box</a>
+        <a href="about.html">About</a>
+        <a href="support.html">Support</a>
+    </nav>
+</header>
+
+<section class="hero-section text-center">
+    <div class="feature-icon" style="font-size: 4.5rem;">🛠️</div>
+    <h1 class="hero-title">Studio Support &amp; Feedback</h1>
+    <h2 class="hero-tagline">We're Here to Help. Reach Out Anytime.</h2>
+    <p class="hero-sub">Have a question, feature request, or bug report? Submit your message below and Greg will get back to you!</p>
+</section>
+
+<main class="main-container text-center">
+
+    <section class="section section-dark text-center">
+
+        <div class="form-container">
+            <div class="support-notice">
+                💡 <strong>Automatic App Diagnostics:</strong> If launched from one of our apps, your Application Name, App Version, and Database Version are automatically detected below to help us assist you faster!
+            </div>
+
+            <form action="https://api.web3forms.com/submit" method="POST" id="supportForm">
+                <!-- Web3Forms Access Key -->
+                <input type="hidden" name="access_key" value="b365bda2-b23d-41e5-8791-74553d4fa8d1">
+
+                <!-- Dynamic Custom Subject Line for Gmail Auto-Filtering -->
+                <input type="hidden" name="subject" id="emailSubject" value="RizeAbove Studio Support Inquiry">
+
+                <!-- Anti-Spam Honeypot -->
+                <input type="checkbox" name="botcheck" class="hidden" style="display:none;">
+
+                <!-- User Name & Email -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="userName">Your Name *</label>
+                        <input type="text" name="name" id="userName" class="form-control" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userEmail">Your Email Address *</label>
+                        <input type="email" name="email" id="userEmail" class="form-control" placeholder="name@example.com" required>
+                    </div>
+                </div>
+
+                <!-- Issue Type & App Name -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="issueCategory">Category / Issue Type *</label>
+                        <select name="issue_type" id="issueCategory" class="form-control" required onchange="updateSubjectLine()">
+                            <option value="Bug Report">🐛 Bug Report</option>
+                            <option value="Feature Request">💡 Feature Request</option>
+                            <option value="Question">❓ General Question</option>
+                            <option value="Feedback">⭐ General Feedback</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="appName">Application</label>
+                        <input type="text" name="app_name" id="appName" class="form-control form-control-readonly" value="Planet Crafter Companion" readonly>
+                    </div>
+                </div>
+
+                <!-- App Version & Database Version -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appVersion">App Version</label>
+                        <input type="text" name="app_version" id="appVersion" class="form-control form-control-readonly" value="1.0.0" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dataVersion">Database Version</label>
+                        <input type="text" name="database_version" id="dataVersion" class="form-control form-control-readonly" value="Data v10" readonly>
+                    </div>
+                </div>
+
+                <!-- Message Textarea -->
+                <div class="form-group">
+                    <label for="userMessage">What's Going On? (Message) *</label>
+                    <textarea name="message" id="userMessage" class="form-control" placeholder="Describe what's happening or share your thoughts..." required></textarea>
+                </div>
+
+                <div class="text-center" style="margin-top: 25px;">
+                    <button type="submit" class="button" style="width: 100%; cursor: pointer;">Send Support Message</button>
+                </div>
+            </form>
+        </div>
+
+    </section>
+
+    <!-- DIRECT CONTACT OPTIONS -->
+    <section id="contact" class="section section-dark text-center">
+        <h2 class="section-title">Direct Studio Email</h2>
+        <p><strong>Support Email</strong>: <a href="mailto:support@rizeabovedataworks.com">support@rizeabovedataworks.com</a></p>
+        <p><strong>Developer Email</strong>: <a href="mailto:greg@rizeabovedataworks.com">greg@rizeabovedataworks.com</a></p>
+    </section>
+
+</main>
+
+<footer>
+    <p><a href="index.html">Home</a> • <a href="companion.html">Companion</a> • <a href="10k_dice.html">10k Dice</a> • <a href="goodiebox.html">The Goodie Box</a> • <a href="about.html">About Studio</a> • <a href="privacy.html">Privacy Policy</a> • <a href="support.html">Support</a> • <a href="tip.html">Developer Tip Jar</a></p>
+    <p>© 2026 RizeAbove DataWorks. All rights reserved.</p>
+</footer>
+
+<script>
+    // URL Parameter Auto-Fill Reader
+    function autoFillFromURL() {
+        const urlParams = new URLSearchParams(window.location.search);
+
+        const appParam = urlParams.get('app');
+        const versionParam = urlParams.get('version');
+        const dataParam = urlParams.get('data');
+
+        if (appParam) {
+            document.getElementById('appName').value = appParam;
+        }
+        if (versionParam) {
+            document.getElementById('appVersion').value = versionParam;
+        }
+        if (dataParam) {
+            document.getElementById('dataVersion').value = dataParam;
+        }
+
+        updateSubjectLine();
+    }
+
+    // Dynamic Subject Line Formatter for Gmail Filters
+    function updateSubjectLine() {
+        const appName = document.getElementById('appName').value || 'Studio App';
+        const appVer = document.getElementById('appVersion').value || 'v1.0';
+        const category = document.getElementById('issueCategory').value || 'Inquiry';
+
+        document.getElementById('emailSubject').value = `[${appName} ${appVer}] ${category}`;
+    }
+
+    window.addEventListener('DOMContentLoaded', autoFillFromURL);
+</script>
+
+</body>
+</html>
