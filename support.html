@@ -125,8 +125,8 @@
                 <!-- Web3Forms Access Key -->
                 <input type="hidden" name="access_key" value="b365bda2-b23d-41e5-8791-74553d4fa8d1">
 
-                <!-- Dynamic Custom Subject Line for Gmail Auto-Filtering -->
-                <input type="hidden" name="subject" id="emailSubject" value="RizeAbove Studio Support Inquiry">
+                <!-- Dynamic Custom Subject Line for Clean Gmail Auto-Filtering: [App Name] [Issue Type] -->
+                <input type="hidden" name="subject" id="emailSubject" value="[Planet Crafter Companion] [Bug Report]">
 
                 <!-- Anti-Spam Honeypot -->
                 <input type="checkbox" name="botcheck" class="hidden" style="display:none;">
@@ -225,13 +225,12 @@
         updateSubjectLine();
     }
 
-    // Dynamic Subject Line Formatter for Gmail Filters
+    // Dynamic Subject Line Formatter for Clean Gmail Auto-Filtering: [App Name] [Issue Type]
     function updateSubjectLine() {
         const appName = document.getElementById('appName').value || 'Studio App';
-        const appVer = document.getElementById('appVersion').value || 'v1.0';
         const category = document.getElementById('issueCategory').value || 'Inquiry';
 
-        document.getElementById('emailSubject').value = `[${appName} ${appVer}] ${category}`;
+        document.getElementById('emailSubject').value = `[${appName}] [${category}]`;
     }
 
     window.addEventListener('DOMContentLoaded', autoFillFromURL);
